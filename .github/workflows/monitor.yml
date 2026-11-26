@@ -2,7 +2,7 @@ name: Cinema booking monitor
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # every 15 min (UTC); GitHub may delay a few minutes
+   - cron: "7,22,37,52 * * * *"   # every 15 min, off the busy :00 slots
   workflow_dispatch:
     inputs:
       test_alert:
@@ -23,9 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
